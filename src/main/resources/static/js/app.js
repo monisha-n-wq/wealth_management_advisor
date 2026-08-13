@@ -45,7 +45,11 @@ async function api(path, options = {}) {
 
 function fmtMoney(value) {
   const n = Number(value || 0);
-  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+  return n.toLocaleString('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 2
+});
 }
 
 function fmtDate(d) {
@@ -279,7 +283,7 @@ function renderInvestmentChart(invested, current) {
       indexAxis: 'y',
       responsive: true,
       plugins: { legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { callback: v => '$' + v } } }
+      scales: { x: { beginAtZero: true, ticks: { callback: v => '₹' + v } } }
     }
   });
 }
