@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthPilot — Personal Wealth Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth-screen" class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark">W</div>
+      <h1>WealthPilot</h1>
+      <p>Your personal wealth management advisor</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab" data-tab="register">Create Account</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Email</label>
+      <input type="email" id="login-email" required placeholder="you@example.com">
+      <label>Password</label>
+      <input type="password" id="login-password" required placeholder="••••••••">
+      <div class="form-error" id="login-error"></div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <form id="register-form" class="auth-form hidden">
+      <label>Full Name</label>
+      <input type="text" id="register-name" required placeholder="Jane Doe">
+      <label>Email</label>
+      <input type="email" id="register-email" required placeholder="you@example.com">
+      <label>Password</label>
+      <input type="password" id="register-password" required placeholder="At least 6 characters">
+      <div class="form-error" id="register-error"></div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-shell" class="app-shell hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">W</div>
+      <span>WealthPilot</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">◆</span> Dashboard
+      </button>
+      <button class="nav-item" data-view="accounts">
+        <span class="nav-icon">▤</span> Accounts
+      </button>
+      <button class="nav-item" data-view="transactions">
+        <span class="nav-icon">↕</span> Transactions
+      </button>
+      <button class="nav-item" data-view="investments">
+        <span class="nav-icon">▲</span> Investments
+      </button>
+      <button class="nav-item" data-view="goals">
+        <span class="nav-icon">◎</span> Goals
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div>
+          <div class="user-name" id="user-name">—</div>
+          <div class="user-email" id="user-email">—</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost btn-block">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active">
+      <div class="view-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p class="subtitle">Your complete financial overview</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card highlight">
+          <div class="stat-label">Net Worth</div>
+          <div class="stat-value" id="stat-networth">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Assets</div>
+          <div class="stat-value" id="stat-assets">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Liabilities</div>
+          <div class="stat-value" id="stat-liabilities">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monthly Savings</div>
+          <div class="stat-value" id="stat-savings">$0.00</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>This Month: Income vs Expense</h3>
+          <canvas id="chart-income-expense" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Expenses by Category</h3>
+          <canvas id="chart-expense-category" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Investment Performance</h3>
+          <div class="stat-row">
+            <div>
+              <div class="mini-label">Invested</div>
+              <div class="mini-value" id="inv-invested">$0.00</div>
+            </div>
+            <div>
+              <div class="mini-label">Current Value</div>
+              <div class="mini-value" id="inv-current">$0.00</div>
+            </div>
+            <div>
+              <div class="mini-label">Gain / Loss</div>
+              <div class="mini-value" id="inv-gainloss">$0.00</div>
+            </div>
+          </div>
+          <canvas id="chart-investment" height="180"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Goal Progress</h3>
+          <div id="goal-progress-list" class="goal-progress-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS VIEW -->
+    <section id="view-accounts" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Accounts</h2>
+          <p class="subtitle">Bank, investment, credit and other accounts</p>
+        </div>
+        <button class="btn btn-primary" id="add-account-btn">+ Add Account</button>
+      </div>
+      <div class="card-grid" id="accounts-list"></div>
+    </section>
+
+    <!-- TRANSACTIONS VIEW -->
+    <section id="view-transactions" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Transactions</h2>
+          <p class="subtitle">Track your income and expenses</p>
+        </div>
+        <button class="btn btn-primary" id="add-transaction-btn">+ Add Transaction</button>
+      </div>
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th>Type</th><th>Amount</th><th></th></tr>
+          </thead>
+          <tbody id="transactions-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INVESTMENTS VIEW -->
+    <section id="view-investments" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Investments</h2>
+          <p class="subtitle">Stocks, mutual funds, crypto and more</p>
+        </div>
+        <button class="btn btn-primary" id="add-investment-btn">+ Add Investment</button>
+      </div>
+      <div class="card-grid" id="investments-list"></div>
+    </section>
+
+    <!-- GOALS VIEW -->
+    <section id="view-goals" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Financial Goals</h2>
+          <p class="subtitle">Plan and track your savings goals</p>
+        </div>
+        <button class="btn btn-primary" id="add-goal-btn">+ Add Goal</button>
+      </div>
+      <div class="card-grid" id="goals-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Title</h3>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
